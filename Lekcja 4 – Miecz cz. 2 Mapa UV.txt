@@ -1,0 +1,189 @@
+Lekcja 4 – Miecz cz. 2 Mapa UV i Shadery
+Cel lekcji:
+Na tej lekcji uczniowie, na podstawie miecza przygotują jego UV mapę oraz przygotują shadery by
+stworzyć realistyczne efekty.
+Pytania wstępne:
+ Do czego służą narzędzia CutLoop oraz Extrude?
+ Z jakiego narzędzia korzystamy by modelować obiekt jednocześnie z dwu stron?
+ Czy znacie pojęcie Tekstury?
+
+Agenda:
+1. Czym są UV mapy,
+2. Rozłożenie UV mapy klingi,
+3. Czym są Shadery,
+4. Shader Metalu,
+5. Dodatkowo:
+ Shader Skóry,
+
+Część elementów miecza została przygotowana na bazie tego tutoriala. Skorzystaj jak
+potrzebujesz zrozumieć jak działają lub jak są zrobione niektóre rzeczy:
+https://www.youtube.com/watch?v=zHv4VDoCwYc
+Materiał skóry:
+https://www.youtube.com/watch?v=a8s66wolONI
+
+1. Czym są UV mapy
+Kiedy chcemy nałożyć na nasz model jakiś obraz by nadać mu kolorów lub by miał jakieś ładne
+grafiki na sobie, nakładamy na niego teksturę. Tekstura jest to plik grafiki rastrowej, czyli zwykły
+obraz, który nakładamy na odpowiednie miejsca modelu. Rodzi się tu pytanie,jak nałożyć ją, by
+odpowiedni fragment obrazu był na właściwym miejscu modelu.
+Do tego właśnie służy siatka UV (zwana też UV Map). Polega ona na pocięciu naszego modelu i
+rozłożeniu go na teksturze w taki sposób, by odpowiedni polygon pobierał odpowiednie kolory z
+niej.
+Na dzisiejszych zajęciach przygotujemy UV mapy dla jelca i klingi. Pozostałe elementy nie były
+modyfikowane za bardzo, więc ich UV mapy są dobrze zrobione. Samych tekstur nie będziemy
+bezpośrednio nakładać. Dodamy tylko jedną, która pozwoli nam imitować zarysowania. Cały kolor
+dodamy w Shaderze.
+
+https://docs.cryengine.com/plugins/viewsource/viewpagesrc.action?pageId=21890900
+
+2. Rozłożenie UV mapy klingi
+Otwórzmy projekt naszego miecza. Pierwsze czym się zajmiemy to rozłożenie UV mapy naszej
+klingi. Jednakże, by móc to zrobić prawidłowo, musimy zatwierdzić nasze modyfikacje Bevel i
+Subdivision. Zaznaczamy klingę i przechodzimy do zakładki Modifiers Property. Tam rozwijamy
+nasze modyfikatory i klikamy Apply. Należy pamiętać o kolejności, najpierw Bevel, potem
+Subdivision.
+(Uwaga, zatwierdzanie modyfikatorów można robić tylko w Object Mode. Należy więc przejść do
+zakładki Layout. Subdivision proponuje ustawić obydwie wartości na 1. Zbyt duży modyfikator
+znacznie skomplikuje naszą siatkę, przez co trudniej będzie potem pracować.)
+(Jeżeli pracujemy na falowanym ostrzu flamberga działamy tak samo. Jednak jego siatka jest
+gęstsza więc trzeba zwrócić większą uwagę. Ważne jest by rozłożyć dwie płaskie części ostrza
+według widoku, o czym dalej)
+
+Teraz po przejściu do zakładki Modeling, możemy zauważyć, że nasza siatka jest gęstsza.
+
+W drzewku obiektów możemy wyłączyć widoczność innych obiektów. Dzięki temu podczas cięcia
+będziemy mogli się skupić tylko na klindze i nie będą nam inne elementy zasłaniały widoku. Koło
+nazwy obiektu, który chcemy zniknąć, jest ikonka z okiem. Wystarczy ją kliknąć.
+
+Gdy mamy już widoczną tylko naszą klingę, przechodzimy do zakładki UV Editing.
+
+Nasze okno jest teraz przedzielone na dwa. Po prawej mamy okno Edit Mode, gdzie będziemy
+mogli zaznaczać i edytować mesh, natomiast po lewej mamy nowe okno przedstawiające widok 2D.
+W tym oknie będziemy widzieć reprezentacje siatki UV.
+W oknie po prawej kliknijmy klawisz A na klawiaturze. Dzięki temu zaznaczone zostaną wszystkie
+face’y lub vertexy albo edge. Teraz po lewej pojawiła się reprezentacja siatki. Klikając
+poszczególny element na modelu, zobaczymy jego rozmieszczenie na siatce UV.
+
+Gdy odklikniemy siatka znika. Dobrze by było jednak, móc ją widzieć całą. Zaznaczymy więc
+sobie przycisk UV Sync Selection. Dzięki temu będziemy mogli widzieć poszczególny zaznaczony
+element względem całej siatki.
+
+Świetnie, mamy widoczną siatkę. Jednak jej rozłożenie jest trochę dziwne. Nie wiadomo do końca
+gdzie jest ona rozcinana. Możemy w takim razie sami powiedzieć programowi jak ma to robić.
+Szwy tworzymy na krawędziach. Rozetniemy model na płasko, wzdłuż ostrza oraz podstawę.
+Klikamy na krawędzi ostrza przytrzymując klawisz Alt. Dzięki temu, zaznaczona zostanie cała
+krawędź wzdłuż aż do podstawy. Teraz przejdziemy do zakładki UV i tam klikniemy przycisk
+Mark Seem. Dzięki temu nasze krawędzie zostaną zaznaczone jako te, po których będzie cięta
+siatka.
+
+Zaznacze jeszcze szwy na podstawie ostrza by siatka została równo wycięta.
+
+Teraz gdy mamy szwy zaznaczone, możemy rozłożyć ponownie siatkę. Zaznaczamy wszystkie
+elementy za pomocą klawisza A i klikamy UV → Unwrapp. Dzięki temu nasz model został
+rozłożony względem naszych szwów.
+
+By zobaczyć jak może wyglądać nałożona tekstura przy tak rozłożonej UV mapie klikniemy + New
+w oknie po lewej. W oknie Ustawimy Generated Type na Color Grid. Dzięki temu pojawi się
+tekstura pod naszą siatką. W miejscu gdzie był przycisk + New znajduje się miejsce na nazwę.
+Nazywamy ją Test.
+
+Teraz możemy przejść do zakładki materiałów. Dodajemy nowy materiał. W właściwości Base
+Color klikamy na kółeczko i zaznaczamy Image Texture. Z listy wybieramy naszą teksture Test.
+
+Gdy przejdziemy na Viewport Material, zobaczymy jak rozkłada się nasza tekstura na modelu. Jest
+dosyć niewyraźna. Niestety nasza siatka nie jest idealna. Rozłóżmy ją sobie by idealnie
+odzwierciedlała położenie face’y.
+
+Na rozłożonej siatce zaznaczamy pojedynczy face a następnie wciskamy klawisz L. Dzięki temu
+zaznaczymy wszystkie elementy w danym kawałku. Zaznaczą nam się również odpowiednie face
+na modelu.
+
+Teraz w widoku
+modelu
+przechodzimy na
+widok z góry.
+Klikamy na kulkę
+z literką Z lub na
+
+klawiaturze Num7. Gdy mamy ten widok klikamy UV → Project from View. Dzięki temu nasze
+zaznaczone face’y zostaną rozłożone według tego jak widzimy je na widoku.
+
+Taką samą operację wykonujemy z drugiej strony. Gdy mamy to zrobione, możemy naszą uv mapę
+upakować. Klikamy w oknie UV mapy na UV → Pack Island.
+
+Jeżeli siatki jednej i drugiej części ostrza nakładają się na siebie, nie ma to większego znaczenia.
+Jednak jeżeli ktoś chce, może przesunąć jedną z nich. Wystarczy że zaznaczy jedną i potem
+przesunie tak samo jak przy zwykłym modelowaniu.
+
+Zupełnie inaczej wygląda teraz nasza tekstura na modelu. Pozostałych elementów nie będziemy
+rozkładać, jednak można to zrobić samemu w ramach pracy dodatkowej. Przede wszystkim jelec
+można rozłożyć, gdyż pierścienie i kryształ praktycznie nie były modyfikowane. Rękojeść mimo że
+była modyfikowana, to jej ogólny kształt (dalej jest cylindrem) nie został zmodyfikowany.
+3. Czym są Shadery
+Shadery inaczej nazywane są programami cieniującymi. To małe programy napisane w
+odpowiednim języku, które pozwalają na określenie właściwości pikseli czy wierzchołków. Shadery
+spotkamy w różnych programach takich jak Blender, Unity czy UnrealEngine. Za pomocą shadera
+stworzymy swój własny materiał, który można w jakiś sposób edytować. Shadery można pisać za
+pomocą kodu, jednak obecnie dużo programów pozwala na edycję wizualną. W blenderze i
+UnrealEnginie jest to od dawna, w unity dodano to w ostatnich wersjach. Shadery opisuje się
+przede wszystkim matematycznie.
+
+4. Shader Metalu
+
+Pierwszym shaderem, który stworzymy będzie shader metalowej klingi. Będziemy go mogli później
+zmodyfikować i nałożyć na inne elementy. Przejdziemy więc do zakładki Shading. W tej zakładce
+będziemy mogli przygotować za pomocą programowania graficznego shadery.
+
+Zaznaczamy więc naszą klingę. Na górnej części mamy pokazany widok z nałożonymi materiałami.
+Na dole zaś znajduje się miejsce na tworzenie grafów shaderów. Dodajmy nowy materiał klikając
+New. Pojawią nam się dwa bloczki. Ten mniejszy Material Output jest elementem,który
+bezpośrednio nakłada materiał na obiekt. Gdy odłączymy linkę łączącą duży element Principled
+BSDF nasz model zrobi się czarny. To co jest podpięte do Surface w Material Output będzie
+nakładane. Zmieńmy nazwę naszego materiału na ostrze.
+W Principled BSDF mamy dużo różnych wartości. Przypominają one trochę materiał jak
+dodawaliśmy do naszego kielichu. I jest to prawda. Ten element zawiera różnego rodzaju parametry
+takie jak:
+ Base Color – kolor podstawowy,
+ Metallic – metaliczność,
+ Specular – odbicie światła,
+ Roughness – zanieczyszczenia,
+ Emission – świetlistość,
+ Alpha – przezroczystość,
+ Normal – tutaj podłącza się noraml mapy, elementy które pozwalają imitować
+przestrzenność płaskiego elementu.
+
+Zróbmy więc by nasz materiał wydawał się metaliczny. Ustawmy Metallic i Specular na 1 a
+Roughness na 0. Nasze ostrze już wygląda całkiem ciekawie. Dodajmy jednak trochę zarysowań by
+wyglądało na używane.
+
+Klikając przycisk Add lub skrót Shift +A w liście wyszukamy element Image Texture. Ten bloczek
+pozwoli podłączyć teksturę, którą będzie można nałożyć. Należy udostępnić uczniom obraz. Teraz
+klikamy Open i wyszukujemy naszą teksturę. Można teraz sprawdzić co się stanie gdy podłączymy
+na chwilę nasz bloczek z teksturą zamiast Princpled BSDF. Zobaczymy że tekstura zastąpiła nasz
+piękny metal. Przywróćmy to z powrotem. Ta tekstura ma nam dodać pęknięć i zanieczyszczeń.
+Jako że jest ona czarno biała, możemy manipulować tymi kolorami, by uwidocznić część
+elementów, pozostawiając wiele czystych fragmentów. Dodamy więc bloczek ColorRamp. Do jego
+elementu Fac podłączymy Color z naszej tekstury. A teraz element Color z ColorRamp podłączymy
+do Roughness z Principled BSDF. Nasza klinga zrobiła się mocno porysowana.
+
+W ColorRamp mamy dwa wskaźniki koloru, czarny i biały. Gdy będziemy je przesuwać będziemy
+mogli manipulować ilością i intensywnością tych zarysowań.
+Teraz jeszcze dodajmy im trochę głębi. Dodamy więc informacje do Normal w Principled BSDF.
+Jednak jeżeli bezpośrednio podłączymy Color do Normal, wyjdzie coś dziwnego. Musimy więc
+przekształcić to co jest w teksturze na normal mapę. Dodamy bloczek Bump. Teraz z ColorRamp
+color podłączamy do Height natomiast z Bump normal podłaczamy do normal w Principled BSDF.
+Manipulując właściwościami Strength i Distance oraz kolorami w ColorRamp uzyskamy efekt
+korozji metalu.
+
+Nasz shader powinien wyglądać mniej więcej tak:
+
+Jeżeli nie mamy już czasu w trakcie zajęć możemy nasze bloczki skopiować i wkleić do nowych
+materiałów dla innych obiektów. Wtedy możemy zmienić delikatnie kolory i ilość zanieczyszczeń
+by rozróżnić materiały.
+
+Jeżeli chcemy mieć ładny render teraz, musimy podłączyć Enviroment Texture. Można dodać Plane
+by nasz model nie „wisiał” w powietrzu.
+
+Shader Skóry
+Skórę stworzy się proceduralnie, czyli nie będziemy korzystać z gotowego obrazka, tylko
+matematycznie wyliczymy jak powinna ona wyglądać.
